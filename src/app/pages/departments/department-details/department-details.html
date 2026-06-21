@@ -1,0 +1,48 @@
+@if(department()){
+
+<div class="card shadow">
+
+  <div class="card-header bg-info text-white">
+    <h3>Department Details</h3>
+  </div>
+
+  <div class="card-body">
+
+    <p>
+      <strong>ID:</strong>
+      {{department()?.deptId}}
+    </p>
+
+    <p>
+      <strong>Name:</strong>
+      {{department()?.name}}
+    </p>
+
+    <p>
+      <strong>Capacity:</strong>
+      {{department()?.capacity}}
+    </p>
+
+    <p>
+      <strong>Instructor ID:</strong>
+      {{department()?.instructorId}}
+    </p>
+
+    <p>
+      <strong>Student Count:</strong>
+      {{department()?.studentCount}}
+    </p>
+
+    <button
+      class="btn btn-secondary"
+      (click)="back()">
+
+      Back
+
+    </button>
+
+  </div>
+
+</div>
+
+}

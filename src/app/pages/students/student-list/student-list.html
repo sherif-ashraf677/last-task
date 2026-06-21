@@ -1,0 +1,39 @@
+<div class="d-flex justify-content-between mb-3">
+  <h2>Students</h2>
+
+  <a routerLink="/students/add" class="btn btn-primary"> Add Student </a>
+</div>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let student of students()">
+      <td>{{ student.id }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.age }}</td>
+      <td>{{ student.email }}</td>
+      <td>{{ student.departmentName }}</td>
+      <td>
+        <a [routerLink]="['/students/details', student.id]" class="btn btn-info btn-sm me-2">
+          Details
+        </a>
+
+        <a [routerLink]="['/students/edit', student.id]" class="btn btn-warning btn-sm me-2">
+          Edit
+        </a>
+
+        <button class="btn btn-danger btn-sm" (click)="deleteStudent(student.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

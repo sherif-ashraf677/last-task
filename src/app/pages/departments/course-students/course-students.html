@@ -1,0 +1,76 @@
+@if(data()) {
+
+<div class="card shadow">
+
+  <div class="card-header bg-primary text-white">
+    <h3>
+
+      Students In {{ data()?.courseName }}
+
+    </h3>
+  </div>
+
+  <div class="card-body">
+
+    <table class="table table-bordered">
+
+      <thead class="table-dark">
+
+        <tr>
+          <th>Student Name</th>
+          <th>Degree</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for (
+          student of data()!.students;
+          track student.stdId
+        ) {
+
+        <tr>
+
+          <td>
+            {{ student.stdName }}
+          </td>
+
+          <td>
+
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="student.degree">
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+    <button
+      class="btn btn-success me-2"
+      (click)="save()">
+
+      Save
+
+    </button>
+
+    <button
+      class="btn btn-secondary"
+      (click)="back()">
+
+      Back
+
+    </button>
+
+  </div>
+
+</div>
+
+}

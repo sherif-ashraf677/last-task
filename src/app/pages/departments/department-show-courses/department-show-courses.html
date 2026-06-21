@@ -1,0 +1,68 @@
+@if (department()) {
+
+<div class="card shadow">
+
+  <div class="card-header bg-primary text-white">
+    <h3>{{ department()?.deptName }} Courses</h3>
+  </div>
+
+  <div class="card-body">
+
+    <table class="table table-bordered table-hover">
+
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Course Name</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (course of department()!.courses; track course.crsId) {
+
+        <tr>
+
+          <td>{{ course.crsId }}</td>
+
+          <td>
+
+            <a
+              [routerLink]="[
+                '/departments',
+                department()?.deptId,
+                'courses',
+                course.crsId,
+                'students'
+              ]">
+
+              {{ course.crsName }}
+
+            </a>
+
+          </td>
+
+          <td>{{ course.duration }}</td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+    <button
+      class="btn btn-secondary"
+      (click)="back()">
+
+      Back
+
+    </button>
+
+  </div>
+
+</div>
+
+}

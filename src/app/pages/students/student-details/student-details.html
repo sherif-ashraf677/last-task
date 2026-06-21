@@ -1,0 +1,23 @@
+@if (student()) {
+<div class="card">
+  <div class="card-header">Student Details</div>
+
+  <div class="card-body">
+    <h4>{{ student()?.name }}</h4>
+
+    <p><strong>ID:</strong> {{ student()?.id }}</p>
+
+    <p><strong>Age:</strong> {{ student()?.age }}</p>
+
+    <p><strong>Email:</strong> {{ student()?.email }}</p>
+
+    <p><strong>Department:</strong> {{ student()?.departmentName }}</p>
+
+    <p><strong>Department No:</strong> {{ student()?.deptNo }}</p>
+
+    <p><strong>Supervisor:</strong> {{ student()?.supervisorName }}</p>
+
+    <a class="btn btn-secondary" (click)="back()">Back</a>
+  </div>
+</div>
+}

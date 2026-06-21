@@ -1,0 +1,47 @@
+<div class="card">
+  <div class="card-header">
+    <h3>Add Student</h3>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="studentForm" (ngSubmit)="addStudent()">
+      <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control" formControlName="name" />
+      </div>
+
+      <div class="mb-3">
+        <label>Age</label>
+        <input type="number" class="form-control" formControlName="age" />
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" class="form-control" formControlName="email" />
+      </div>
+<!-- 
+      <div class="mb-3">
+        <label>Department No</label>
+        <input type="number" class="form-control" formControlName="deptNo" />
+      </div>
+       -->
+      <div class="mb-3">
+        <label>Department</label>
+
+        <select class="form-select" formControlName="deptNo">
+          <option value="0">-- Select Department --</option>
+
+          @for (dept of departments(); track dept.deptId) {
+            <option [value]="dept.deptId">
+              {{ dept.name }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success me-2">Save</button>
+
+      <a class="btn btn-secondary" (click)="back()"> Back </a>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+@if (data()) {
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3>Manage {{ data()?.deptName }} Courses</h3>
+    </div>
+
+    <div class="card-body">
+      <div class="row">
+        <!-- Courses In Department -->
+        <div class="col-md-6">
+          <div class="card border-success">
+            <div class="card-header bg-success text-white">
+              <h5>Courses In Department</h5>
+            </div>
+
+            <div class="card-body">
+              <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Select</th>
+                    <th>Name</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (course of data()?.coursesInDepartment; track course.crsId) {
+                    <tr>
+                      <td>
+                        <input type="checkbox" (change)="removeCourse(course.crsId)" />
+                      </td>
+
+                      <td>
+                        {{ course.crsName }}
+                      </td>
+
+                      <td>
+                        {{ course.duration }}
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Courses Not In Department -->
+        <div class="col-md-6">
+          <div class="card border-warning">
+            <div class="card-header bg-warning">
+              <h5>Courses Not In Department</h5>
+            </div>
+
+            <div class="card-body">
+              <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Select</th>
+
+                    <th>Name</th>
+
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (course of data()?.coursesNotInDepartment; track course.crsId) {
+                    <tr>
+                      <td>
+                        <input type="checkbox" (change)="addCourse(course.crsId)" />
+                      </td>
+
+                      <td>
+                        {{ course.crsName }}
+                      </td>
+
+                      <td>
+                        {{ course.duration }}
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-success me-2" (click)="save()">Save</button>
+
+        <button class="btn btn-secondary" (click)="back()">Back</button>
+      </div>
+    </div>
+  </div>
+}
