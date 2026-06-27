@@ -50,9 +50,7 @@ export class DepartmentService {
     return this.http.get<iCourseStudents>(`${this.apiUrl}/${deptId}/courses/${courseId}/students`);
   }
 
-  // saveCourseStudents(data: CourseStudents) {
-  //   return this.http.post(`${this.apiUrl}/course-students`, data);
-  // }
+
   saveCourseStudents(data: iCourseStudents) {
     return this.http.post(`${this.apiUrl}/course-students`, {
       deptId: data.deptId,
@@ -61,4 +59,4 @@ export class DepartmentService {
     });
   }
 }
-// https://localhost:7015/api/Department/course-students
+

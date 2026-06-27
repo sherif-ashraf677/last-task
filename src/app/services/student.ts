@@ -19,9 +19,6 @@ export class StudentService {
     return this.http.get<Student>(`${this.apiUrl}/getById/${id}`);
   }
 
-  // getStudentByName(name: string): Observable<Student> {
-  //   return this.http.get<Student>(`${this.apiUrl}/studentByName/${name}`);
-  // }
 
   addStudent(student: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/post`, student);

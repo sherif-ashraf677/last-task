@@ -13,8 +13,7 @@ import { RouterLink } from '@angular/router';
 export class StudentList {
   studentService = inject(StudentService);
 
-  // students: Student[] = [];
-  // students = signal<Student[]>([]);
+  
   students: WritableSignal<Student[]> = signal([]);
   constructor() {
     this.loadStudents();

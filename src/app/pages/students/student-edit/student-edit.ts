@@ -32,7 +32,7 @@ export class StudentEdit implements OnInit {
           name: student.name,
           age: student.age,
           email: student.email,
-          deptNo: student.deptNo, // 👈 مهم (مش departmentId)
+          deptNo: student.deptNo, 
         });
       },
       error: (err) => {

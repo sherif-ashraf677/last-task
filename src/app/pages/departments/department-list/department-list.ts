@@ -15,10 +15,6 @@ export class DepartmentList {
   departmentService = inject(DepartmentService);
   departments:WritableSignal<Department[]>=signal([]);
 
-  // departments: Department[] = [];
-
-  // departments = signal<Department[]>([]);
-  // departments: WritableSignal<Department[]> = signal([]);
 
   constructor() {
     this.loadDepartments();

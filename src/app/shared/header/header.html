@@ -1,49 +1,82 @@
-<header class="bg-primary text-white shadow p-3">
-  <div class="container-fluid">
-    <h3 class="text-center mb-3">Student Management System</h3>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
 
-    <div class="d-flex align-items-center justify-content-between">
-      <!-- Left -->
-      <div>
-        <a routerLink="/home" class="btn btn-light me-2"> Home </a>
+    <!-- Logo / Title -->
+    <a class="navbar-brand fw-bold" routerLink="/home">
+      Student Management System
+    </a>
 
-        <a routerLink="/about" class="btn btn-light me-2"> About </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-        <a routerLink="/contactus" class="btn btn-light"> Contact </a>
-      </div>
+    <div class="collapse navbar-collapse" id="navbarContent">
 
-      <!-- Center - Only When Logged In -->
-      @if (accountService.isLoggedIn()) {
-        <div>
-          <a routerLink="/students" class="btn btn-light me-2"> Students </a>
+      <!-- Left Navigation -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a routerLink="/home" class="nav-link">Home</a>
+        </li>
 
-          <a routerLink="/departments" class="btn btn-light"> Departments </a>
-        </div>
+        <li class="nav-item">
+          <a routerLink="/about" class="nav-link">About</a>
+        </li>
 
-        <!-- Products -->
-        <div>
-          <a routerLink="/products" class="btn btn-warning"> Products </a>
-        </div>
-      }
+        <li class="nav-item">
+          <a routerLink="/contactus" class="nav-link">Contact</a>
+        </li>
 
-      <!-- Right -->
-      <div>
-        @if (!accountService.isLoggedIn()) {
-          <a routerLink="/login" class="btn btn-success me-2"> Login </a>
+        @if (accountService.isLoggedIn()) {
+          <li class="nav-item">
+            <a routerLink="/students" class="nav-link">Students</a>
+          </li>
 
-          <a routerLink="/register" class="btn btn-light"> Register </a>
-        } @else {
-          <span class="badge bg-dark me-2">
-            {{ accountService.userName }}
-          </span>
-
-          <span class="badge bg-success me-2">
-            {{ accountService.role }}
-          </span>
-
-          <button class="btn btn-danger" (click)="logout()">Logout</button>
+          <li class="nav-item">
+            <a routerLink="/departments" class="nav-link">
+              Departments
+            </a>
+          </li>
         }
+      </ul>
+
+      <!-- Right Side -->
+      <div class="d-flex align-items-center">
+
+        @if (!accountService.isLoggedIn()) {
+
+          <a
+            routerLink="/login"
+            class="btn btn-outline-light me-2">
+            Login
+          </a>
+
+          <a
+            routerLink="/register"
+            class="btn btn-primary">
+            Register
+          </a>
+
+        } @else {
+
+          <span class="text-white me-3">
+            Welcome,
+            <strong>{{ accountService.userName }}</strong>
+          </span>
+
+          <button
+            class="btn btn-danger"
+            (click)="logout()">
+            Logout
+          </button>
+
+        }
+
       </div>
+
     </div>
   </div>
-</header>
+</nav>
